@@ -1,0 +1,3 @@
+[submodule "vendor/bilibili-video"]
+	path = vendor/bilibili-video
+	url = https://github.com/notfound404yet/bilibili-video.git

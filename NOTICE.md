@@ -10,7 +10,7 @@
 - 许可证：Apache-2.0
 - 许可证原文：https://github.com/canyueY/sense-now/blob/main/LICENSE
 
-本仓库不包含 Sense Now 的源码。若后续复制、修改或再分发其代码，需保留其 LICENSE、版权和 NOTICE 信息，并清楚标注修改内容。
+本仓库通过 **Git Submodule** 引用 `bilibili-video`（`vendor/bilibili-video`），其上游及衍生部分继续遵循 Apache-2.0。上游 LICENSE 与 NOTICE 随子模块保留。若后续复制、修改或再分发其代码，需保留其 LICENSE、版权和 NOTICE 信息，并清楚标注修改内容。
 
 ## Video Notes
 
@@ -31,3 +31,11 @@
 - faster-whisper：https://github.com/SYSTRAN/faster-whisper
 
 这些工具的名称、代码和商标均属于各自作者与项目。
+
+## bilibili-video 子模块依赖
+
+- 项目：https://github.com/notfound404yet/bilibili-video
+- 集成版本：0.1.1（对应上游修订 30d212a）
+- 用途：B 站视频、字幕、真实视频帧和评论的索引与理解。
+- 许可证：Apache-2.0
+- 安装方式：Git Submodule，路径为 `vendor/bilibili-video`，克隆时使用 `--recurse-submodules`。

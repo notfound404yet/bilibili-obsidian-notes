@@ -2,7 +2,7 @@
 
 把 B 站分 P 课程制作成可在 Obsidian / iPad 使用的完整学习笔记库：逐课笔记、原生 1080p 视频、真实画面截图、时间戳跳转、截图手写批注、知识点关系图谱和 Canvas 知识地图。
 
-当前版本：Skill **1.4.5** ｜ Study Notes Enhanced **0.4.2**
+当前版本：Skill **1.4.6** ｜ Study Notes Enhanced **0.4.2** ｜ bilibili-video **0.1.1**
 
 ## 差异化
 
@@ -45,7 +45,16 @@ Sense Now 是**可选的视频索引支持**，不是基础流程的强制依赖
 将本仓库克隆到你的 Skill 目录：
 
 ```bash
-git clone https://github.com/notfound404yet/bilibili-obsidian-notes.git "$HOME/.agents/skills/bilibili-obsidian-notes"
+git clone --recurse-submodules https://github.com/notfound404yet/bilibili-obsidian-notes.git "$HOME/.agents/skills/bilibili-obsidian-notes"
+```
+
+**必须保留 `--recurse-submodules`**，它会同时下载 `vendor/bilibili-video` 视频理解引擎。
+
+安装视频理解子代理并检查运行环境：
+
+```bash
+node "$HOME/.agents/skills/bilibili-obsidian-notes/vendor/bilibili-video/scripts/install-kimi.mjs"
+node "$HOME/.agents/skills/bilibili-obsidian-notes/vendor/bilibili-video/kimi/video-index.mjs" doctor
 ```
 
 Windows 常见位置：

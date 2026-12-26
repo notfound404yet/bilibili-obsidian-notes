@@ -3,7 +3,7 @@ name: bilibili-obsidian-notes
 description: |
   把 B 站（bilibili）课程视频做成可直接在 Obsidian / iPad 阅读的完整学习笔记 vault：原生 1080p 本地视频、逐 P 笔记、每课首节 00:00 课程视频入口（真实视频标题）、真实画面截图（时间戳对应视频秒数）、Video Notes 本地视频时间戳链接 + B 站备用链接、阅读模式截图手写批注（编辑模式只用 Video Notes 的 Timestamp / Screenshot 按钮插入，仅阅读模式挂载手写、编辑区不挂载不重复工具栏；Apple Pencil 书写、手指滚动、默认闭合、需要时下拉扩白、旧高度与旧笔迹 JSON 兼容、笔尖粗细滑杆 2–24 默认 8、压感/速度顺滑笔锋与首尾收锋、合并事件采样、按图存 JSON 备份；主动扫描 + 点击兜底捕获 + 命令「重新扫描截图手写」）、章节总结「核心结论」下嵌入本章课件思维导图高清截图、逐小节知识点（章末「本章思维导图」归章节总结，不算知识点）与带类型关系图谱、Canvas 知识地图（总 Canvas 只放真实知识点中的关键节点；分章 Canvas 含入口、知识点与章末章节总结；节点为原生文本卡：加粗短标题 + 紫色 Wiki 链接 + 核心结论，点链接打开原笔记，不用 file 节点与跳转按钮脚本）、原生全局 Graph 打开课程笔记/课程视频 Pxx 时联动高亮本课全部知识点（多篇同时打开取并集）、总览/附录/说明文档、全量校验与 zip 打包。触发词：B站学习笔记、bilibili agent记笔记、VideoNotes模式、导出Obsidian、知识点关系图谱。用户给 BV 号或视频 URL、输出目录（可选课程名），默认按本流程全自动生成；缺高清源需登录时先向用户要授权，不静默降成低清、不把低清拉伸冒充 1080p。
 metadata:
-  version: "1.4.5"
+  version: "1.4.6"
   category: study/notes
   language: zh-CN
 ---
@@ -200,3 +200,20 @@ PYTHONIOENCODING=utf-8 python "<skill_dir>/scripts/prepare_vault_graph.py" \
 2. 子代理失败时先按错误原文重新配置，优先修复模型、provider、capabilities 与 effort，不直接改用其他访问方式。
 3. 修复后仍无法使用思考模式时，才使用 `off_effort = "none"` 的关闭思考备用方案，**启用前必须明确提醒用户并征得同意**。
 4. 公开接口只用于诊断和应急，不是推荐工作流。插件的差异化证据链必须优先保留真实视频画面、字幕/ASR、弹幕与评论区，不得为了绕过配置问题牺牲这些能力。
+
+## 关联依赖安装（1.4.6）
+
+本仓库通过 Git Submodule 关联 `bilibili-video`，安装时必须使用：
+
+```bash
+git clone --recurse-submodules https://github.com/notfound404yet/bilibili-obsidian-notes.git
+```
+
+然后执行：
+
+```bash
+node vendor/bilibili-video/scripts/install-kimi.mjs
+node vendor/bilibili-video/kimi/video-index.mjs doctor
+```
+
+`vendor/bilibili-video` 为空说明漏掉了 `--recurse-submodules`。其上游及衍生部分使用 Apache-2.0，主 Skill 继续使用 MIT。
